@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dwjafgx6bfc5f"]
+
+[ext_resource type="Script" uid="uid://0p71ghvhdkkb" path="res://globals/music_controller.gd" id="1_o7k1f"]
+[ext_resource type="AudioStream" uid="uid://dy8ffrerbhulc" path="res://audio/blipSelect.wav" id="2_7bf0p"]
+[ext_resource type="AudioStream" uid="uid://c7il3dwgn66w6" path="res://audio/powerUp.wav" id="3_43xou"]
+
+[node name="MusicController" type="Node" unique_id=298340438]
+process_mode = 3
+script = ExtResource("1_o7k1f")
+
+[node name="MusicSounds" type="AudioStreamPlayer" parent="." unique_id=2108193346]
+bus = &"Music"
+
+[node name="PowerUpSound" type="AudioStreamPlayer" parent="." unique_id=1894804824]
+stream = ExtResource("3_43xou")
+bus = &"SFX"
+
+[node name="ClickSound" type="AudioStreamPlayer" parent="." unique_id=767428460]
+stream = ExtResource("2_7bf0p")
+bus = &"SFX"

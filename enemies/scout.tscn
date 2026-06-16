@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://fhds3sj1efd1"]
+
+[ext_resource type="Script" uid="uid://35x5wmrdc31v" path="res://enemies/scout.gd" id="1_jfv3r"]
+[ext_resource type="Texture2D" uid="uid://p0s2oc8nxu1f" path="res://sprites/scout.png" id="2_jfv3r"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_x25xe"]
+radius = 20.0
+height = 40.0
+
+[sub_resource type="Curve" id="Curve_x25xe"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="Scout" type="Area2D" unique_id=906560763]
+script = ExtResource("1_jfv3r")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1720433448]
+rotation = 1.5707964
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("2_jfv3r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=60674045]
+shape = SubResource("CapsuleShape2D_x25xe")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1812772364]
+position = Vector2(-19, 0)
+emitting = false
+amount = 100
+lifetime = 2.0
+direction = Vector2(-1, 0)
+spread = 40.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 50.0
+initial_velocity_max = 100.0
+scale_amount_max = 3.0
+scale_amount_curve = SubResource("Curve_x25xe")
+color = Color(0.7303303, 4.192778, 1.8914267, 1)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

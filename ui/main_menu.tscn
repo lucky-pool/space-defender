@@ -1,0 +1,191 @@
+[gd_scene format=3 uid="uid://28jr4h7eay4e"]
+
+[ext_resource type="Script" uid="uid://cbwh5ni036vpo" path="res://ui/main_menu.gd" id="1_06t4h"]
+[ext_resource type="FontFile" uid="uid://bde40nf7t05k7" path="res://fonts/PressStart2P-Regular.ttf" id="2_7vrkn"]
+[ext_resource type="Script" uid="uid://3m6cdcivgkaj" path="res://environment/starfield.gd" id="3_fu7sn"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_rhts7"]
+font_size = 72
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 5
+shadow_color = Color(0, 1, 1, 0.29411766)
+shadow_offset = Vector2(3, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7vrkn"]
+font = ExtResource("2_7vrkn")
+font_size = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fu7sn"]
+bg_color = Color(0.003921569, 0.003921569, 0.003921569, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 1, 1, 0.29411766)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jix8l"]
+bg_color = Color(0.28235295, 1, 0.9137255, 0.19607843)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.2784314, 1, 0.91764706, 0)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="Environment" id="Environment_glbon"]
+background_mode = 3
+glow_enabled = true
+glow_levels/5 = 0.1
+glow_levels/6 = 0.1
+glow_intensity = 1.0
+glow_strength = 1.2
+glow_bloom = 0.2
+glow_hdr_threshold = 0.5
+
+[node name="MainMenu" type="Control" unique_id=1991988086]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_06t4h")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1845532507]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.105882354, 0.11372549, 0.24705882, 1)
+metadata/_edit_lock_ = true
+
+[node name="Label" type="Label" parent="." unique_id=1582022486]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -139.0
+offset_top = 36.0
+offset_right = 135.0
+offset_bottom = 86.0
+grow_horizontal = 2
+text = "Space Defender"
+label_settings = SubResource("LabelSettings_rhts7")
+
+[node name="HighScoreLabel" type="Label" parent="." unique_id=904845278]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -54.0
+offset_top = 14.0
+offset_right = -14.0
+offset_bottom = 37.0
+grow_horizontal = 0
+label_settings = SubResource("LabelSettings_7vrkn")
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=617025153]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -133.0
+offset_top = -93.0
+offset_right = 133.0
+offset_bottom = 41.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+
+[node name="StartButton" type="Button" parent="VBoxContainer" unique_id=1705394654]
+layout_mode = 2
+theme_override_constants/h_separation = 5
+theme_override_fonts/font = ExtResource("2_7vrkn")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_fu7sn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jix8l")
+text = "Почати гру"
+
+[node name="UpgradeButton" type="Button" parent="VBoxContainer" unique_id=1861637407]
+layout_mode = 2
+theme_override_constants/h_separation = 5
+theme_override_fonts/font = ExtResource("2_7vrkn")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_fu7sn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jix8l")
+text = "Прокачка"
+
+[node name="InfoButton" type="Button" parent="VBoxContainer" unique_id=886989219]
+layout_mode = 2
+theme_override_constants/h_separation = 5
+theme_override_fonts/font = ExtResource("2_7vrkn")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_fu7sn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jix8l")
+text = "Довідка"
+
+[node name="SettingsButton" type="Button" parent="VBoxContainer" unique_id=1922904492]
+layout_mode = 2
+theme_override_constants/h_separation = 5
+theme_override_fonts/font = ExtResource("2_7vrkn")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_fu7sn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jix8l")
+text = "Налаштування"
+
+[node name="ExitButton" type="Button" parent="VBoxContainer" unique_id=1951471169]
+layout_mode = 2
+theme_override_constants/h_separation = 5
+theme_override_fonts/font = ExtResource("2_7vrkn")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_fu7sn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jix8l")
+text = "Вихід"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1949528151]
+environment = SubResource("Environment_glbon")
+
+[node name="Starfield" type="CPUParticles2D" parent="." unique_id=1866734933]
+position = Vector2(960, 540)
+amount = 300
+lifetime = 10.0
+preprocess = 10.0
+emission_shape = 3
+emission_rect_extents = Vector2(960, 540)
+direction = Vector2(-1, 0.2)
+gravity = Vector2(0, 0)
+initial_velocity_max = 15.0
+scale_amount_max = 3.0
+script = ExtResource("3_fu7sn")
+
+[node name="Starfield2" type="CPUParticles2D" parent="." unique_id=598256614]
+position = Vector2(960, 540)
+amount = 150
+lifetime = 10.0
+preprocess = 10.0
+emission_shape = 3
+emission_rect_extents = Vector2(960, 540)
+direction = Vector2(-1, 0.2)
+gravity = Vector2(0, 0)
+initial_velocity_max = 30.0
+scale_amount_max = 4.0
+script = ExtResource("3_fu7sn")
+
+[connection signal="pressed" from="VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/UpgradeButton" to="." method="_on_upgrade_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/InfoButton" to="." method="_on_info_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]

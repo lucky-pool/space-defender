@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://csl5b0ttcurbf"]
+
+[ext_resource type="Texture2D" uid="uid://cxiwqsg4t6m1" path="res://sprites/boss_ship.png" id="1_7hfrd"]
+[ext_resource type="Script" uid="uid://7q5ipf4oy6ad" path="res://enemies/boss.gd" id="1_a60ye"]
+[ext_resource type="AudioStream" uid="uid://b4821lkutpksp" path="res://audio/hitHurtMeteor.wav" id="3_n18d2"]
+[ext_resource type="AudioStream" uid="uid://bcp8agak2jl5u" path="res://audio/spaceEngine.ogg" id="4_nbsx1"]
+
+[sub_resource type="Curve" id="Curve_a60ye"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="Boss" type="Area2D" unique_id=1659923888]
+script = ExtResource("1_a60ye")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=530720478]
+texture = ExtResource("1_7hfrd")
+flip_v = true
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1969662008]
+position = Vector2(1, -1)
+rotation = -4.712389
+polygon = PackedVector2Array(-55, 0, -50, -51, -15, -108, 0, -108, 55, -64, 57, 0, 55, 65, -1, 109, -15, 109, -51, 51)
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=143628862]
+position = Vector2(-42, -51)
+emitting = false
+amount = 100
+lifetime = 2.0
+emission_shape = 3
+emission_rect_extents = Vector2(6, 1)
+direction = Vector2(0, -1)
+spread = 40.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 20.0
+initial_velocity_max = 40.0
+scale_amount_max = 4.0
+scale_amount_curve = SubResource("Curve_a60ye")
+color = Color(0.78039217, 0.29411766, 0, 1)
+
+[node name="CPUParticles2D2" type="CPUParticles2D" parent="." unique_id=1738997893]
+position = Vector2(0, -57)
+emitting = false
+amount = 100
+lifetime = 2.0
+emission_shape = 3
+emission_rect_extents = Vector2(6, 1)
+direction = Vector2(0, -1)
+spread = 40.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 20.0
+initial_velocity_max = 40.0
+scale_amount_max = 4.0
+scale_amount_curve = SubResource("Curve_a60ye")
+color = Color(0.78039217, 0.29411766, 0, 1)
+
+[node name="CPUParticles2D3" type="CPUParticles2D" parent="." unique_id=1672692462]
+position = Vector2(42, -51)
+emitting = false
+amount = 100
+lifetime = 2.0
+emission_shape = 3
+emission_rect_extents = Vector2(6, 1)
+direction = Vector2(0, -1)
+spread = 40.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 20.0
+initial_velocity_max = 40.0
+scale_amount_max = 4.0
+scale_amount_curve = SubResource("Curve_a60ye")
+color = Color(0.78039217, 0.29411766, 0, 1)
+
+[node name="HitSound" type="AudioStreamPlayer2D" parent="." unique_id=830980266]
+stream = ExtResource("3_n18d2")
+
+[node name="EngineSound" type="AudioStreamPlayer2D" parent="." unique_id=1184208925]
+stream = ExtResource("4_nbsx1")
+pitch_scale = 0.6
+bus = &"SFX"
+parameters/looping = false
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

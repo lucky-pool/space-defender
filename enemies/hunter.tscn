@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://blee8qh2orx2c"]
+
+[ext_resource type="Script" uid="uid://7bccllvkc00y" path="res://enemies/hunter.gd" id="1_2axkx"]
+[ext_resource type="Texture2D" uid="uid://bsnhtyv4yl5p" path="res://sprites/hunter-ship.png" id="1_11byt"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2axkx"]
+radius = 19.0
+
+[sub_resource type="Curve" id="Curve_2axkx"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="Hunter" type="Area2D" unique_id=637494696]
+script = ExtResource("1_2axkx")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2104623462]
+rotation = 1.5707964
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("1_11byt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1589156323]
+shape = SubResource("CircleShape2D_2axkx")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1762642520]
+position = Vector2(-19, 0)
+emitting = false
+amount = 100
+lifetime = 2.0
+direction = Vector2(-1, 0)
+spread = 40.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 50.0
+initial_velocity_max = 100.0
+scale_amount_max = 3.0
+scale_amount_curve = SubResource("Curve_2axkx")
+color = Color(3.157464, 2.783958, 0, 1)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://btsfp8ljhfny7"]
+
+[ext_resource type="PackedScene" uid="uid://cufkdyoycfh7o" path="res://player/player.tscn" id="1_f3sb7"]
+[ext_resource type="Script" uid="uid://dxooe8t8cgaq2" path="res://levels/world.gd" id="1_tlwt5"]
+[ext_resource type="PackedScene" uid="uid://ch46jljkdckd4" path="res://enemies/meteor.tscn" id="2_fj7yv"]
+[ext_resource type="Script" uid="uid://3m6cdcivgkaj" path="res://environment/starfield.gd" id="3_dwbse"]
+[ext_resource type="PackedScene" uid="uid://fhds3sj1efd1" path="res://enemies/scout.tscn" id="3_legw5"]
+[ext_resource type="PackedScene" uid="uid://blee8qh2orx2c" path="res://enemies/hunter.tscn" id="4_687qm"]
+[ext_resource type="PackedScene" uid="uid://bcu5ixfwd1ij5" path="res://environment/earth.tscn" id="4_aqk2v"]
+[ext_resource type="PackedScene" uid="uid://ci1m0p37lr8gg" path="res://ui/hud.tscn" id="5_036b0"]
+[ext_resource type="PackedScene" uid="uid://bwsgv568ev65a" path="res://enemies/tank.tscn" id="5_lmpr0"]
+[ext_resource type="PackedScene" uid="uid://csl5b0ttcurbf" path="res://enemies/boss.tscn" id="6_re8x6"]
+[ext_resource type="Script" uid="uid://tt537ahwv2tl" path="res://levels/camera_2d.gd" id="7_pkg7o"]
+
+[sub_resource type="Environment" id="Environment_036b0"]
+background_mode = 3
+glow_enabled = true
+glow_levels/5 = 0.1
+glow_levels/6 = 0.1
+glow_intensity = 1.0
+glow_strength = 1.2
+glow_bloom = 0.2
+glow_hdr_threshold = 0.5
+
+[node name="World" type="Node2D" unique_id=941880994]
+script = ExtResource("1_tlwt5")
+enemy_scenes = Array[PackedScene]([ExtResource("2_fj7yv"), ExtResource("3_legw5"), ExtResource("4_687qm"), ExtResource("5_lmpr0")])
+boss_scene = ExtResource("6_re8x6")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1111794275]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+offset_right = 1960.0
+offset_bottom = 1120.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.10460464, 0.114853315, 0.24807447, 1)
+metadata/_edit_lock_ = true
+
+[node name="Starfield" type="CPUParticles2D" parent="." unique_id=1208270232]
+position = Vector2(960, 540)
+amount = 300
+lifetime = 10.0
+preprocess = 10.0
+emission_shape = 3
+emission_rect_extents = Vector2(960, 540)
+direction = Vector2(-1, 0.2)
+gravity = Vector2(0, 0)
+initial_velocity_max = 15.0
+scale_amount_max = 3.0
+script = ExtResource("3_dwbse")
+
+[node name="Starfield2" type="CPUParticles2D" parent="." unique_id=1976321626]
+position = Vector2(960, 540)
+amount = 150
+lifetime = 10.0
+preprocess = 10.0
+emission_shape = 3
+emission_rect_extents = Vector2(960, 540)
+direction = Vector2(-1, 0.2)
+gravity = Vector2(0, 0)
+initial_velocity_max = 30.0
+scale_amount_max = 4.0
+script = ExtResource("3_dwbse")
+
+[node name="Earth" parent="." unique_id=321199792 instance=ExtResource("4_aqk2v")]
+position = Vector2(960, 540)
+
+[node name="Player" parent="." unique_id=2014260796 instance=ExtResource("1_f3sb7")]
+position = Vector2(859, 413)
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=1036521865]
+wait_time = 1.5
+autostart = true
+
+[node name="HUD" parent="." unique_id=272439248 instance=ExtResource("5_036b0")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=82682323]
+environment = SubResource("Environment_036b0")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1595979537]
+position = Vector2(960, 540)
+script = ExtResource("7_pkg7o")
+
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]

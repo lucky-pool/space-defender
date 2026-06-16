@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://dsw67opdhkqkv"]
+
+[ext_resource type="FontFile" uid="uid://bde40nf7t05k7" path="res://fonts/PressStart2P-Regular.ttf" id="1_np3dp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5346w"]
+content_margin_left = 15.0
+content_margin_top = 15.0
+content_margin_right = 15.0
+content_margin_bottom = 15.0
+bg_color = Color(0.09803922, 0, 0.41568628, 0.9411765)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.20392157, 0.13725491, 0.60784316, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="LabelSettings" id="LabelSettings_causk"]
+font = ExtResource("1_np3dp")
+font_size = 22
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 5
+shadow_color = Color(0, 1, 1, 0.29411766)
+shadow_offset = Vector2(3, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_hoai8"]
+font = ExtResource("1_np3dp")
+
+[sub_resource type="LabelSettings" id="LabelSettings_f63i6"]
+font = ExtResource("1_np3dp")
+outline_size = 3
+outline_color = Color(1, 0, 0, 0)
+shadow_size = 5
+shadow_color = Color(1, 0, 0, 1)
+shadow_offset = Vector2(3, 3)
+
+[node name="Tooltip" type="PanelContainer" unique_id=1950817788]
+custom_minimum_size = Vector2(500, 100)
+offset_right = 195.0
+offset_bottom = 164.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5346w")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1170153637]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="TitleLabel" type="Label" parent="VBoxContainer" unique_id=262351889]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+text = "Назва"
+label_settings = SubResource("LabelSettings_causk")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DescriptionLabel" type="Label" parent="VBoxContainer" unique_id=1447433028]
+custom_minimum_size = Vector2(150, 100)
+layout_mode = 2
+text = "Опис"
+label_settings = SubResource("LabelSettings_hoai8")
+autowrap_mode = 3
+
+[node name="CostLabel" type="Label" parent="VBoxContainer" unique_id=2141446633]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+text = "Ціна"
+label_settings = SubResource("LabelSettings_f63i6")
+horizontal_alignment = 1
+vertical_alignment = 1

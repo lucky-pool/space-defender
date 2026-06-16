@@ -1,0 +1,983 @@
+[gd_scene format=3 uid="uid://diffsmqupux0x"]
+
+[ext_resource type="FontFile" uid="uid://bde40nf7t05k7" path="res://fonts/PressStart2P-Regular.ttf" id="1_qvtwy"]
+[ext_resource type="Script" uid="uid://rlwh8058ajr5" path="res://ui/upgrade_menu.gd" id="1_skwsl"]
+[ext_resource type="Script" uid="uid://3m6cdcivgkaj" path="res://environment/starfield.gd" id="2_jakhq"]
+[ext_resource type="StyleBox" uid="uid://gmnf4ybkp1us" path="res://ui/new_style_box_flat.tres" id="3_0gvwy"]
+[ext_resource type="StyleBox" uid="uid://5sjx0i8wfv8m" path="res://ui/new_style_box_hover.tres" id="4_1l4xg"]
+[ext_resource type="Script" uid="uid://cono3m7nhsiy1" path="res://ui/upgrade_node.gd" id="5_1l4xg"]
+[ext_resource type="Texture2D" uid="uid://cj034xa4c6i0t" path="res://sprites/engine.png" id="5_3uvut"]
+[ext_resource type="Texture2D" uid="uid://bc56g87o4cwp2" path="res://sprites/rocket-thruster.png" id="7_u2yx6"]
+[ext_resource type="PackedScene" uid="uid://dsw67opdhkqkv" path="res://ui/tooltip.tscn" id="7_wl8nm"]
+[ext_resource type="Texture2D" uid="uid://coka00wsfmyk8" path="res://sprites/unstable-orb.png" id="8_38t2a"]
+[ext_resource type="Texture2D" uid="uid://htw7ka8p4w6" path="res://sprites/energy-shield.png" id="9_n13ux"]
+[ext_resource type="Texture2D" uid="uid://clxwes3vy0saj" path="res://sprites/edged-shield.png" id="10_gsiy0"]
+[ext_resource type="Texture2D" uid="uid://c25covps56mwa" path="res://sprites/fan.png" id="11_ffmo5"]
+[ext_resource type="Texture2D" uid="uid://bfaovtdxiukjh" path="res://sprites/reticule.png" id="12_suhtp"]
+[ext_resource type="Texture2D" uid="uid://c8tq4l8ah408i" path="res://sprites/clockwork.png" id="13_iu56d"]
+[ext_resource type="Texture2D" uid="uid://bganbi106lwxy" path="res://sprites/double-shot.png" id="14_32rc7"]
+[ext_resource type="Texture2D" uid="uid://djmb85pvj84dl" path="res://sprites/triple-shot.png" id="15_4gxj1"]
+[ext_resource type="Texture2D" uid="uid://blp13xo4vcqow" path="res://sprites/laser-precision.png" id="16_3rvog"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_pd084"]
+font = ExtResource("1_qvtwy")
+
+[sub_resource type="LabelSettings" id="LabelSettings_skwsl"]
+font = ExtResource("1_qvtwy")
+font_size = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_skwsl"]
+bg_color = Color(0.003921569, 0.003921569, 0.003921569, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 1, 1, 0.29411766)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jakhq"]
+bg_color = Color(0.28235295, 1, 0.9137255, 0.19607843)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.2784314, 1, 0.91764706, 0)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="Environment" id="Environment_qvtwy"]
+background_mode = 3
+glow_enabled = true
+glow_levels/5 = 0.1
+glow_levels/6 = 0.1
+glow_intensity = 1.0
+glow_strength = 1.2
+glow_bloom = 0.2
+glow_hdr_threshold = 0.5
+
+[node name="UpgradeMenu" type="Control" unique_id=19052127]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_skwsl")
+metadata/_edit_lock_ = true
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=456051770]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.105882354, 0.11372549, 0.24705882, 1)
+metadata/_edit_lock_ = true
+
+[node name="TreeContainer" type="Control" parent="." unique_id=1831282102]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_lock_ = true
+
+[node name="Line2D" type="Line2D" parent="TreeContainer" unique_id=586047612]
+position = Vector2(4, 47)
+points = PackedVector2Array(957, 133, 957, 182)
+width = 5.0
+default_color = Color(0.20392157, 0.2509804, 0.33333334, 1)
+
+[node name="Line2D2" type="Line2D" parent="TreeContainer" unique_id=1389115844]
+position = Vector2(4, 47)
+points = PackedVector2Array(956, 245, 956, 290)
+width = 5.0
+default_color = Color(0.20392157, 0.2509804, 0.33333334, 1)
+
+[node name="Line2D3" type="Line2D" parent="TreeContainer" unique_id=1908610806]
+position = Vector2(4, 47)
+points = PackedVector2Array(955, 354, 955, 395)
+width = 5.0
+default_color = Color(0.20392157, 0.2509804, 0.33333334, 1)
+
+[node name="Line2D4" type="Line2D" parent="TreeContainer" unique_id=923898368]
+position = Vector2(3.3891907, 47)
+scale = Vector2(0.9965096, 1)
+points = PackedVector2Array(960.96497, 133, 960.96497, 145, 408, 145, 408, 182)
+width = 5.0
+default_color = Color(0.20392157, 0.2509804, 0.33333334, 1)
+
+[node name="Line2D5" type="Line2D" parent="TreeContainer" unique_id=1257368372]
+position = Vector2(-12.427732, 47)
+scale = Vector2(1.0289016, 1)
+points = PackedVector2Array(440, 212, 593, 212, 593, 293)
+width = 5.0
+default_color = Color(0.20392157, 0.2509804, 0.33333334, 1)
+
+[node name="Line2D6" type="Line2D" parent="TreeContainer" unique_id=791633823]
+position = Vector2(0, 47)
+points = PackedVector2Array(597, 355, 597, 402)
+width = 5.0
+default_color = Color(0.20392157, 0.2509804, 0.33333334, 1)
+
+[node name="Line2D7" type="Line2D" parent="TreeContainer" unique_id=1269134127]
+position = Vector2(0, 47)
+points = PackedVector2Array(597, 465, 597, 512)
+width = 5.0
+default_color = Color(0.20392157, 0.2509804, 0.33333334, 1)
+
+[node name="Line2D8" type="Line2D" parent="TreeContainer" unique_id=1719117206]
+position = Vector2(10.631915, 47)
+scale = Vector2(0.97252727, 1)
+points = PackedVector2Array(377, 211, 215, 211, 215, 292)
+width = 5.0
+default_color = Color(0.20392157, 0.2509804, 0.33333334, 1)
+
+[node name="Line2D9" type="Line2D" parent="TreeContainer" unique_id=1904439036]
+position = Vector2(0, 47)
+points = PackedVector2Array(221, 356, 221, 403)
+width = 5.0
+default_color = Color(0.20392157, 0.2509804, 0.33333334, 1)
+
+[node name="Line2D10" type="Line2D" parent="TreeContainer" unique_id=1352993016]
+position = Vector2(0, 47)
+points = PackedVector2Array(222, 465, 222, 512)
+width = 5.0
+default_color = Color(0.20392157, 0.2509804, 0.33333334, 1)
+
+[node name="Line2D11" type="Line2D" parent="TreeContainer" unique_id=909162524]
+position = Vector2(3.921936, 47)
+scale = Vector2(0.99589324, 1)
+points = PackedVector2Array(961.0248, 133, 961.0248, 145, 1437, 145, 1437, 182)
+width = 5.0
+default_color = Color(0.20392157, 0.2509804, 0.33333334, 1)
+
+[node name="Line2D12" type="Line2D" parent="TreeContainer" unique_id=400327240]
+position = Vector2(0, 47)
+points = PackedVector2Array(1435, 245, 1435, 282, 1141, 282, 1141, 550, 1318, 550, 1318, 616)
+width = 5.0
+default_color = Color(0.20392157, 0.2509804, 0.33333334, 1)
+
+[node name="Line2D13" type="Line2D" parent="TreeContainer" unique_id=1679833785]
+position = Vector2(15.484253, 47)
+scale = Vector2(0.9865471, 1)
+points = PackedVector2Array(1438.8727, 244, 1438.8727, 282, 1140.8636, 282, 1140.8636, 550, 937.1228, 550, 937.1228, 616)
+width = 5.0
+default_color = Color(0.20392157, 0.2509804, 0.33333334, 1)
+
+[node name="Line2D14" type="Line2D" parent="TreeContainer" unique_id=2066937961]
+position = Vector2(0, 68.64674)
+scale = Vector2(1, 0.9705887)
+points = PackedVector2Array(942, 678, 942, 726)
+width = 5.0
+default_color = Color(0.20392157, 0.2509804, 0.33333334, 1)
+
+[node name="Line2D15" type="Line2D" parent="TreeContainer" unique_id=1374108866]
+position = Vector2(-2, 47)
+points = PackedVector2Array(944, 789, 944, 836)
+width = 5.0
+default_color = Color(0.20392157, 0.2509804, 0.33333334, 1)
+
+[node name="Line2D16" type="Line2D" parent="TreeContainer" unique_id=1311517117]
+position = Vector2(-68.095215, 48)
+scale = Vector2(1.0476191, 1)
+points = PackedVector2Array(1434.7726, 245, 1434.7726, 281, 1489.1818, 281, 1489.1818, 353)
+width = 5.0
+default_color = Color(0.20392157, 0.2509804, 0.33333334, 1)
+
+[node name="Line2D17" type="Line2D" parent="TreeContainer" unique_id=542100920]
+position = Vector2(-2, 47)
+points = PackedVector2Array(1493, 418, 1493, 477)
+width = 5.0
+default_color = Color(0.20392157, 0.2509804, 0.33333334, 1)
+
+[node name="Line2D18" type="Line2D" parent="TreeContainer" unique_id=1393458325]
+position = Vector2(52.20703, 47)
+scale = Vector2(0.96484375, 1)
+points = PackedVector2Array(1490, 282, 1735.8179, 282, 1735.8179, 418, 1659.1216, 418, 1659.1216, 476)
+width = 5.0
+default_color = Color(0.20392157, 0.2509804, 0.33333334, 1)
+
+[node name="Line2D19" type="Line2D" parent="TreeContainer" unique_id=903515871]
+position = Vector2(0.00012207031, 55.908043)
+scale = Vector2(1, 0.9814795)
+points = PackedVector2Array(1492.9998, 278.15082, 1726.9998, 278.15082, 1726.9999, 416.81152, 1805.9999, 416.81152, 1805.9999, 475.92642)
+width = 5.0
+default_color = Color(0.20392157, 0.2509804, 0.33333334, 1)
+
+[node name="Line2D20" type="Line2D" parent="TreeContainer" unique_id=959723895]
+points = PackedVector2Array(1318, 726, 1318, 774)
+width = 5.0
+default_color = Color(0.20392157, 0.2509804, 0.33333334, 1)
+
+[node name="Line2D21" type="Line2D" parent="TreeContainer" unique_id=1738773291]
+points = PackedVector2Array(1318, 837, 1318, 884)
+width = 5.0
+default_color = Color(0.20392157, 0.2509804, 0.33333334, 1)
+
+[node name="BaseReactorContainer" type="PanelContainer" parent="TreeContainer" unique_id=817902072]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_left = 927.0
+offset_top = 115.0
+offset_right = 991.0
+offset_bottom = 179.0
+
+[node name="BaseReactor" type="Button" parent="TreeContainer/BaseReactorContainer" unique_id=565463535 groups=["upgrade_nodes"]]
+layout_mode = 2
+theme_override_constants/h_separation = 5
+theme_override_fonts/font = ExtResource("1_qvtwy")
+theme_override_styles/normal = ExtResource("3_0gvwy")
+theme_override_styles/hover = ExtResource("4_1l4xg")
+icon = ExtResource("5_3uvut")
+expand_icon = true
+script = ExtResource("5_1l4xg")
+upgrade_id = "base_reactor"
+upgrade_name = "Базовий реактор"
+description = "Запускає основні енергетичні системи корабля. Дозволяє встановлювати подальші модифікації."
+metadata/_edit_lock_ = true
+
+[node name="BaseReactorLabel" type="Label" parent="TreeContainer" unique_id=1603365308]
+z_index = 2
+layout_mode = 0
+offset_left = 839.0
+offset_top = 82.0
+offset_right = 1079.0
+offset_bottom = 105.0
+text = "Базовий реактор"
+label_settings = SubResource("LabelSettings_pd084")
+
+[node name="ImprovedNozzlesContainer" type="PanelContainer" parent="TreeContainer" unique_id=2067177443]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_left = 927.0
+offset_top = 229.0
+offset_right = 991.0
+offset_bottom = 293.0
+
+[node name="ImprovedNozzles" type="Button" parent="TreeContainer/ImprovedNozzlesContainer" unique_id=966509563 node_paths=PackedStringArray("connection_line") groups=["upgrade_nodes"]]
+layout_mode = 2
+theme_override_constants/h_separation = 5
+theme_override_fonts/font = ExtResource("1_qvtwy")
+theme_override_styles/normal = ExtResource("3_0gvwy")
+theme_override_styles/hover = ExtResource("4_1l4xg")
+icon = ExtResource("7_u2yx6")
+expand_icon = true
+script = ExtResource("5_1l4xg")
+upgrade_id = "engine_1"
+upgrade_name = "Покращений сплав сопел"
+description = "Збільшує максимальну швидкість корабля на 10%. Дозволяє швидше діставатися цілей."
+cost = 40
+prerequisite_id = "base_reactor"
+connection_line = NodePath("../../Line2D")
+metadata/_edit_lock_ = true
+
+[node name="ImprovedNozzlesLabel" type="Label" parent="TreeContainer" unique_id=1800762453]
+z_index = 2
+layout_mode = 0
+offset_left = 793.0
+offset_top = 197.0
+offset_right = 1145.0
+offset_bottom = 220.0
+text = "Покращений сплав сопел"
+label_settings = SubResource("LabelSettings_pd084")
+
+[node name="ForcedInjectorContainer" type="PanelContainer" parent="TreeContainer" unique_id=1561995462]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_left = 927.0
+offset_top = 337.0
+offset_right = 991.0
+offset_bottom = 401.0
+
+[node name="ForcedInjector" type="Button" parent="TreeContainer/ForcedInjectorContainer" unique_id=737823456 node_paths=PackedStringArray("connection_line") groups=["upgrade_nodes"]]
+layout_mode = 2
+theme_override_constants/h_separation = 5
+theme_override_fonts/font = ExtResource("1_qvtwy")
+theme_override_styles/normal = ExtResource("3_0gvwy")
+theme_override_styles/hover = ExtResource("4_1l4xg")
+icon = ExtResource("7_u2yx6")
+expand_icon = true
+script = ExtResource("5_1l4xg")
+upgrade_id = "engine_2"
+upgrade_name = "Форсований впорскувач"
+description = "Збільшує максимальну швидкість корабля ще на 20%."
+cost = 80
+prerequisite_id = "engine_1"
+connection_line = NodePath("../../Line2D2")
+metadata/_edit_lock_ = true
+
+[node name="ForcedInjectorLabel" type="Label" parent="TreeContainer" unique_id=84427088]
+z_index = 2
+layout_mode = 0
+offset_left = 792.0
+offset_top = 303.0
+offset_right = 1144.0
+offset_bottom = 326.0
+text = "Форсований впорскувач"
+label_settings = SubResource("LabelSettings_pd084")
+
+[node name="AntiGravityModuleContainer" type="PanelContainer" parent="TreeContainer" unique_id=1063883132]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_left = 927.0
+offset_top = 442.0
+offset_right = 991.0
+offset_bottom = 506.0
+
+[node name="AntiGravityModule" type="Button" parent="TreeContainer/AntiGravityModuleContainer" unique_id=936575897 node_paths=PackedStringArray("connection_line") groups=["upgrade_nodes"]]
+layout_mode = 2
+theme_override_constants/h_separation = 5
+theme_override_fonts/font = ExtResource("1_qvtwy")
+theme_override_styles/normal = ExtResource("3_0gvwy")
+theme_override_styles/hover = ExtResource("4_1l4xg")
+icon = ExtResource("7_u2yx6")
+expand_icon = true
+script = ExtResource("5_1l4xg")
+upgrade_id = "engine_3"
+upgrade_name = "Антигравітаційний модуль"
+description = "Збільшує швидкість на 30% та значно зменшує інерцію (корабель швидше зупиняється)."
+cost = 150
+prerequisite_id = "engine_2"
+connection_line = NodePath("../../Line2D3")
+metadata/_edit_lock_ = true
+
+[node name="AntiGravityModuleLabel" type="Label" parent="TreeContainer" unique_id=606593378]
+z_index = 2
+layout_mode = 0
+offset_left = 766.0
+offset_top = 409.0
+offset_right = 1150.0
+offset_bottom = 432.0
+text = "Антигравітаційний модуль"
+label_settings = SubResource("LabelSettings_pd084")
+
+[node name="EnergyDistributorContainer" type="PanelContainer" parent="TreeContainer" unique_id=110934618]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_left = 377.0
+offset_top = 229.0
+offset_right = 441.0
+offset_bottom = 293.0
+
+[node name="EnergyDistributor" type="Button" parent="TreeContainer/EnergyDistributorContainer" unique_id=1221423222 node_paths=PackedStringArray("connection_line") groups=["upgrade_nodes"]]
+layout_mode = 2
+theme_override_constants/h_separation = 5
+theme_override_fonts/font = ExtResource("1_qvtwy")
+theme_override_styles/normal = ExtResource("3_0gvwy")
+theme_override_styles/hover = ExtResource("4_1l4xg")
+icon = ExtResource("8_38t2a")
+expand_icon = true
+script = ExtResource("5_1l4xg")
+upgrade_id = "shield_base"
+upgrade_name = "Розподілювач енергії"
+description = "Дозволяє перенаправляти надлишок енергії на захисні силові поля."
+cost = 100
+prerequisite_id = "base_reactor"
+connection_line = NodePath("../../Line2D4")
+metadata/_edit_lock_ = true
+
+[node name="EnergyDistributorLabel" type="Label" parent="TreeContainer" unique_id=796865053]
+z_index = 2
+layout_mode = 0
+offset_left = 244.0
+offset_top = 166.0
+offset_right = 568.0
+offset_bottom = 189.0
+text = "Розподілювач енергії"
+label_settings = SubResource("LabelSettings_pd084")
+
+[node name="ShipShieldLabel" type="Label" parent="TreeContainer" unique_id=567771379]
+z_index = 2
+layout_mode = 0
+offset_left = 516.0
+offset_top = 232.0
+offset_right = 698.0
+offset_bottom = 255.0
+text = "Щит корабля"
+label_settings = SubResource("LabelSettings_pd084")
+
+[node name="ShipShieldLvl1Container" type="PanelContainer" parent="TreeContainer" unique_id=237454455]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_left = 567.0
+offset_top = 339.0
+offset_right = 631.0
+offset_bottom = 403.0
+
+[node name="ShipShieldLvl1" type="Button" parent="TreeContainer/ShipShieldLvl1Container" unique_id=932149750 node_paths=PackedStringArray("connection_line") groups=["upgrade_nodes"]]
+layout_mode = 2
+theme_override_constants/h_separation = 5
+theme_override_fonts/font = ExtResource("1_qvtwy")
+theme_override_styles/normal = ExtResource("3_0gvwy")
+theme_override_styles/hover = ExtResource("4_1l4xg")
+icon = ExtResource("9_n13ux")
+expand_icon = true
+script = ExtResource("5_1l4xg")
+upgrade_id = "ship_shield_1"
+upgrade_name = "Щит Корабля I"
+description = "Генерує силове поле навколо корабля, яке поглинає 1 удар без втрати життя."
+cost = 100
+prerequisite_id = "shield_base"
+connection_line = NodePath("../../Line2D5")
+metadata/_edit_lock_ = true
+
+[node name="ShipShieldLvl2Container" type="PanelContainer" parent="TreeContainer" unique_id=750012096]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_left = 567.0
+offset_top = 449.0
+offset_right = 631.0
+offset_bottom = 513.0
+
+[node name="ShipShieldLvl2" type="Button" parent="TreeContainer/ShipShieldLvl2Container" unique_id=1255948320 node_paths=PackedStringArray("connection_line") groups=["upgrade_nodes"]]
+layout_mode = 2
+theme_override_constants/h_separation = 5
+theme_override_fonts/font = ExtResource("1_qvtwy")
+theme_override_styles/normal = ExtResource("3_0gvwy")
+theme_override_styles/hover = ExtResource("4_1l4xg")
+icon = ExtResource("9_n13ux")
+expand_icon = true
+script = ExtResource("5_1l4xg")
+upgrade_id = "ship_shield_2"
+upgrade_name = "Щит Корабля II"
+description = "Посилює силове поле корабля. Тепер воно витримує до 2-х ударів."
+cost = 200
+prerequisite_id = "ship_shield_1"
+connection_line = NodePath("../../Line2D6")
+metadata/_edit_lock_ = true
+
+[node name="ShipShieldRegenContainer" type="PanelContainer" parent="TreeContainer" unique_id=1874534988]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_left = 567.0
+offset_top = 559.0
+offset_right = 631.0
+offset_bottom = 623.0
+
+[node name="ShipShieldRegen" type="Button" parent="TreeContainer/ShipShieldRegenContainer" unique_id=81165984 node_paths=PackedStringArray("connection_line") groups=["upgrade_nodes"]]
+layout_mode = 2
+theme_override_constants/h_separation = 5
+theme_override_fonts/font = ExtResource("1_qvtwy")
+theme_override_styles/normal = ExtResource("3_0gvwy")
+theme_override_styles/hover = ExtResource("4_1l4xg")
+icon = ExtResource("9_n13ux")
+expand_icon = true
+script = ExtResource("5_1l4xg")
+upgrade_id = "ship_shield_3"
+upgrade_name = "Регенерація щита"
+description = "Щит корабля автоматично відновлюється, якщо не отримувати шкоди протягом 10 секунд."
+cost = 350
+prerequisite_id = "ship_shield_2"
+connection_line = NodePath("../../Line2D7")
+metadata/_edit_lock_ = true
+
+[node name="EarthShieldLabel" type="Label" parent="TreeContainer" unique_id=1020082315]
+z_index = 2
+layout_mode = 0
+offset_left = 138.0
+offset_top = 232.0
+offset_right = 320.0
+offset_bottom = 255.0
+text = "Щит землі"
+label_settings = SubResource("LabelSettings_pd084")
+
+[node name="EarthShieldLvl1Container" type="PanelContainer" parent="TreeContainer" unique_id=1114204886]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_left = 189.0
+offset_top = 339.0
+offset_right = 253.0
+offset_bottom = 403.0
+
+[node name="EarthShieldLvl1" type="Button" parent="TreeContainer/EarthShieldLvl1Container" unique_id=1682693240 node_paths=PackedStringArray("connection_line") groups=["upgrade_nodes"]]
+layout_mode = 2
+theme_override_constants/h_separation = 5
+theme_override_fonts/font = ExtResource("1_qvtwy")
+theme_override_styles/normal = ExtResource("3_0gvwy")
+theme_override_styles/hover = ExtResource("4_1l4xg")
+icon = ExtResource("10_gsiy0")
+expand_icon = true
+script = ExtResource("5_1l4xg")
+upgrade_id = "earth_shield_1"
+upgrade_name = "Щит Землі I"
+description = "Встановлює базову орбітальну сітку. Поглинає 1 попадання небезпечного метеорита."
+cost = 150
+prerequisite_id = "shield_base"
+connection_line = NodePath("../../Line2D8")
+metadata/_edit_lock_ = true
+
+[node name="EarthShieldLvl2Container" type="PanelContainer" parent="TreeContainer" unique_id=1388812072]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_left = 189.0
+offset_top = 449.0
+offset_right = 253.0
+offset_bottom = 513.0
+
+[node name="EarthShieldLvl2" type="Button" parent="TreeContainer/EarthShieldLvl2Container" unique_id=1576404347 node_paths=PackedStringArray("connection_line") groups=["upgrade_nodes"]]
+layout_mode = 2
+theme_override_constants/h_separation = 5
+theme_override_fonts/font = ExtResource("1_qvtwy")
+theme_override_styles/normal = ExtResource("3_0gvwy")
+theme_override_styles/hover = ExtResource("4_1l4xg")
+icon = ExtResource("10_gsiy0")
+expand_icon = true
+script = ExtResource("5_1l4xg")
+upgrade_id = "earth_shield_2"
+upgrade_name = "Щит Землі II"
+description = "Ущільнює орбітальну сітку. Тепер Земля витримує до 2-х попадань без шкоди."
+cost = 250
+prerequisite_id = "earth_shield_1"
+connection_line = NodePath("../../Line2D9")
+metadata/_edit_lock_ = true
+
+[node name="EarthShieldReflContainer" type="PanelContainer" parent="TreeContainer" unique_id=1963451813]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_left = 189.0
+offset_top = 559.0
+offset_right = 253.0
+offset_bottom = 623.0
+
+[node name="EarthShieldRefl" type="Button" parent="TreeContainer/EarthShieldReflContainer" unique_id=1848269267 node_paths=PackedStringArray("connection_line") groups=["upgrade_nodes"]]
+layout_mode = 2
+theme_override_constants/h_separation = 5
+theme_override_fonts/font = ExtResource("1_qvtwy")
+theme_override_styles/normal = ExtResource("3_0gvwy")
+theme_override_styles/hover = ExtResource("4_1l4xg")
+icon = ExtResource("10_gsiy0")
+expand_icon = true
+script = ExtResource("5_1l4xg")
+upgrade_id = "earth_shield_3"
+upgrade_name = "Відбиваючий щит"
+description = "Метеорити, що розбиваються об щит Землі, завдають шкоди іншим метеоритам у зоні ураження."
+cost = 400
+prerequisite_id = "earth_shield_2"
+connection_line = NodePath("../../Line2D10")
+metadata/_edit_lock_ = true
+
+[node name="CannonCoolingContainer" type="PanelContainer" parent="TreeContainer" unique_id=1795655213]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_left = 1405.0
+offset_top = 229.0
+offset_right = 1469.0
+offset_bottom = 293.0
+
+[node name="CannonCooling" type="Button" parent="TreeContainer/CannonCoolingContainer" unique_id=283227176 node_paths=PackedStringArray("connection_line") groups=["upgrade_nodes"]]
+layout_mode = 2
+theme_override_constants/h_separation = 5
+theme_override_fonts/font = ExtResource("1_qvtwy")
+theme_override_styles/normal = ExtResource("3_0gvwy")
+theme_override_styles/hover = ExtResource("4_1l4xg")
+icon = ExtResource("11_ffmo5")
+expand_icon = true
+script = ExtResource("5_1l4xg")
+upgrade_id = "weapon_base"
+upgrade_name = "Охолодження гармат"
+description = "Базова модифікація збройових систем. Відкриває доступ до посилення вогневої міці."
+prerequisite_id = "base_reactor"
+connection_line = NodePath("../../Line2D11")
+metadata/_edit_lock_ = true
+
+[node name="CannonCoolingLabel" type="Label" parent="TreeContainer" unique_id=964439021]
+z_index = 2
+layout_mode = 0
+offset_left = 1250.0
+offset_top = 206.0
+offset_right = 1553.0
+offset_bottom = 229.0
+text = "Охолодження гармат"
+label_settings = SubResource("LabelSettings_pd084")
+
+[node name="DamageLabel" type="Label" parent="TreeContainer" unique_id=163339696]
+z_index = 2
+layout_mode = 0
+offset_left = 1280.0
+offset_top = 556.0
+offset_right = 1354.0
+offset_bottom = 579.0
+text = "Урон"
+label_settings = SubResource("LabelSettings_pd084")
+
+[node name="DamageLvl1Container" type="PanelContainer" parent="TreeContainer" unique_id=1265981479]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_left = 1288.0
+offset_top = 663.0
+offset_right = 1352.0
+offset_bottom = 727.0
+
+[node name="DamageLvl1" type="Button" parent="TreeContainer/DamageLvl1Container" unique_id=1191291089 node_paths=PackedStringArray("connection_line") groups=["upgrade_nodes"]]
+layout_mode = 2
+theme_override_constants/h_separation = 5
+theme_override_fonts/font = ExtResource("1_qvtwy")
+theme_override_styles/normal = ExtResource("3_0gvwy")
+theme_override_styles/hover = ExtResource("4_1l4xg")
+icon = ExtResource("12_suhtp")
+expand_icon = true
+script = ExtResource("5_1l4xg")
+upgrade_id = "damage_1"
+upgrade_name = "Підсилювач променя I"
+description = "Збільшує базовий урон лазера. Дозволяє збивати міцніші породи з меншої кількості влучань."
+cost = 75
+prerequisite_id = "weapon_base"
+connection_line = NodePath("../../Line2D12")
+metadata/_edit_lock_ = true
+
+[node name="DamageLvl2Container" type="PanelContainer" parent="TreeContainer" unique_id=347226133]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_left = 1288.0
+offset_top = 773.0
+offset_right = 1352.0
+offset_bottom = 837.0
+
+[node name="DamageLvl2" type="Button" parent="TreeContainer/DamageLvl2Container" unique_id=1618060531 node_paths=PackedStringArray("connection_line") groups=["upgrade_nodes"]]
+layout_mode = 2
+theme_override_constants/h_separation = 5
+theme_override_fonts/font = ExtResource("1_qvtwy")
+theme_override_styles/normal = ExtResource("3_0gvwy")
+theme_override_styles/hover = ExtResource("4_1l4xg")
+icon = ExtResource("12_suhtp")
+expand_icon = true
+script = ExtResource("5_1l4xg")
+upgrade_id = "damage_2"
+upgrade_name = "Підсилювач променя II"
+description = "Значно збільшує урон лазера."
+cost = 150
+prerequisite_id = "damage_1"
+connection_line = NodePath("../../Line2D20")
+metadata/_edit_lock_ = true
+
+[node name="DamageLvl3Container" type="PanelContainer" parent="TreeContainer" unique_id=373432927]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_left = 1288.0
+offset_top = 883.0
+offset_right = 1352.0
+offset_bottom = 947.0
+
+[node name="DamageLvl3" type="Button" parent="TreeContainer/DamageLvl3Container" unique_id=1601926640 node_paths=PackedStringArray("connection_line") groups=["upgrade_nodes"]]
+layout_mode = 2
+theme_override_constants/h_separation = 5
+theme_override_fonts/font = ExtResource("1_qvtwy")
+theme_override_styles/normal = ExtResource("3_0gvwy")
+theme_override_styles/hover = ExtResource("4_1l4xg")
+icon = ExtResource("12_suhtp")
+expand_icon = true
+script = ExtResource("5_1l4xg")
+upgrade_id = "damage_3"
+upgrade_name = "Плазмове ядро"
+description = "Лазер пропалює навіть найважчі об'єкти наче масло."
+cost = 250
+prerequisite_id = "damage_2"
+connection_line = NodePath("../../Line2D21")
+metadata/_edit_lock_ = true
+
+[node name="FireRateLabel" type="Label" parent="TreeContainer" unique_id=225547314]
+z_index = 2
+layout_mode = 0
+offset_left = 809.0
+offset_top = 556.0
+offset_right = 1081.0
+offset_bottom = 579.0
+text = "Швидкострільність"
+label_settings = SubResource("LabelSettings_pd084")
+
+[node name="FireRateLvl1Container" type="PanelContainer" parent="TreeContainer" unique_id=46677920]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_left = 910.0
+offset_top = 663.0
+offset_right = 974.0
+offset_bottom = 727.0
+
+[node name="FireRateLvl1" type="Button" parent="TreeContainer/FireRateLvl1Container" unique_id=2131221636 node_paths=PackedStringArray("connection_line") groups=["upgrade_nodes"]]
+layout_mode = 2
+theme_override_constants/h_separation = 5
+theme_override_fonts/font = ExtResource("1_qvtwy")
+theme_override_styles/normal = ExtResource("3_0gvwy")
+theme_override_styles/hover = ExtResource("4_1l4xg")
+icon = ExtResource("13_iu56d")
+expand_icon = true
+script = ExtResource("5_1l4xg")
+upgrade_id = "fire_rate_1"
+upgrade_name = "Синхронізація I"
+description = "Менша затримка між пострілами. Дозволяє стріляти швидше."
+cost = 60
+prerequisite_id = "weapon_base"
+connection_line = NodePath("../../Line2D13")
+metadata/_edit_lock_ = true
+
+[node name="FireRateLvl2Container" type="PanelContainer" parent="TreeContainer" unique_id=1516719900]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_left = 910.0
+offset_top = 773.0
+offset_right = 974.0
+offset_bottom = 837.0
+
+[node name="FireRateLvl2" type="Button" parent="TreeContainer/FireRateLvl2Container" unique_id=456639503 node_paths=PackedStringArray("connection_line") groups=["upgrade_nodes"]]
+layout_mode = 2
+theme_override_constants/h_separation = 5
+theme_override_fonts/font = ExtResource("1_qvtwy")
+theme_override_styles/normal = ExtResource("3_0gvwy")
+theme_override_styles/hover = ExtResource("4_1l4xg")
+icon = ExtResource("13_iu56d")
+expand_icon = true
+script = ExtResource("5_1l4xg")
+upgrade_id = "fire_rate_2"
+upgrade_name = "Синхронізація II"
+description = "Значно збільшує швидкострільність гармат."
+cost = 120
+prerequisite_id = "fire_rate_1"
+connection_line = NodePath("../../Line2D14")
+metadata/_edit_lock_ = true
+
+[node name="FireRateLvl3Container" type="PanelContainer" parent="TreeContainer" unique_id=1865933539]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_left = 910.0
+offset_top = 883.0
+offset_right = 974.0
+offset_bottom = 947.0
+
+[node name="FireRateLvl3" type="Button" parent="TreeContainer/FireRateLvl3Container" unique_id=536351871 node_paths=PackedStringArray("connection_line") groups=["upgrade_nodes"]]
+layout_mode = 2
+theme_override_constants/h_separation = 5
+theme_override_fonts/font = ExtResource("1_qvtwy")
+theme_override_styles/normal = ExtResource("3_0gvwy")
+theme_override_styles/hover = ExtResource("4_1l4xg")
+icon = ExtResource("13_iu56d")
+expand_icon = true
+script = ExtResource("5_1l4xg")
+upgrade_id = "fire_rate_3"
+upgrade_name = "Кулеметний механізм"
+description = "Максимальна швидкострільність. Перетворює лазер на майже безперервний потік."
+cost = 200
+prerequisite_id = "fire_rate_2"
+connection_line = NodePath("../../Line2D15")
+metadata/_edit_lock_ = true
+
+[node name="SplitLensContainer" type="PanelContainer" parent="TreeContainer" unique_id=807315501]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_left = 1460.0
+offset_top = 401.0
+offset_right = 1524.0
+offset_bottom = 465.0
+
+[node name="SplitLens" type="Button" parent="TreeContainer/SplitLensContainer" unique_id=1630833495 node_paths=PackedStringArray("connection_line") groups=["upgrade_nodes"]]
+layout_mode = 2
+theme_override_constants/h_separation = 5
+theme_override_fonts/font = ExtResource("1_qvtwy")
+theme_override_styles/normal = ExtResource("3_0gvwy")
+theme_override_styles/hover = ExtResource("4_1l4xg")
+icon = ExtResource("14_32rc7")
+expand_icon = true
+script = ExtResource("5_1l4xg")
+upgrade_id = "format_split"
+upgrade_name = "Роздвоєна лінза"
+description = "Випускає два паралельні промені замість одного. Розширює площу ураження."
+cost = 150
+prerequisite_id = "weapon_base"
+connection_line = NodePath("../../Line2D16")
+is_weapon_format = true
+metadata/_edit_lock_ = true
+
+[node name="SplitLensLabel" type="Label" parent="TreeContainer" unique_id=1469210761]
+z_index = 2
+layout_mode = 0
+offset_left = 1340.0
+offset_top = 369.0
+offset_right = 1580.0
+offset_bottom = 392.0
+text = "Роздвоєна лінза"
+label_settings = SubResource("LabelSettings_pd084")
+
+[node name="DispersionContainer" type="PanelContainer" parent="TreeContainer" unique_id=424341982]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_left = 1460.0
+offset_top = 523.0
+offset_right = 1524.0
+offset_bottom = 587.0
+
+[node name="Dispersion" type="Button" parent="TreeContainer/DispersionContainer" unique_id=656750535 node_paths=PackedStringArray("connection_line") groups=["upgrade_nodes"]]
+layout_mode = 2
+theme_override_constants/h_separation = 5
+theme_override_fonts/font = ExtResource("1_qvtwy")
+theme_override_styles/normal = ExtResource("3_0gvwy")
+theme_override_styles/hover = ExtResource("4_1l4xg")
+icon = ExtResource("15_4gxj1")
+expand_icon = true
+script = ExtResource("5_1l4xg")
+upgrade_id = "format_spread"
+upgrade_name = "Дисперсія"
+description = "Постріл розлітається віялом. Працює як космічний дробовик для масової зачистки."
+cost = 300
+prerequisite_id = "format_split"
+connection_line = NodePath("../../Line2D17")
+is_weapon_format = true
+metadata/_edit_lock_ = true
+
+[node name="DispersionLabel" type="Label" parent="TreeContainer" unique_id=1419419491]
+z_index = 2
+layout_mode = 0
+offset_left = 1420.0
+offset_top = 490.0
+offset_right = 1564.0
+offset_bottom = 513.0
+text = "Дисперсія"
+label_settings = SubResource("LabelSettings_pd084")
+
+[node name="RailgunContainer" type="PanelContainer" parent="TreeContainer" unique_id=1370075715]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_left = 1622.0
+offset_top = 523.0
+offset_right = 1686.0
+offset_bottom = 587.0
+
+[node name="Railgun" type="Button" parent="TreeContainer/RailgunContainer" unique_id=1137655223 node_paths=PackedStringArray("connection_line") groups=["upgrade_nodes"]]
+layout_mode = 2
+theme_override_constants/h_separation = 5
+theme_override_fonts/font = ExtResource("1_qvtwy")
+theme_override_styles/normal = ExtResource("3_0gvwy")
+theme_override_styles/hover = ExtResource("4_1l4xg")
+icon = ExtResource("16_3rvog")
+expand_icon = true
+script = ExtResource("5_1l4xg")
+upgrade_id = "format_railgun"
+upgrade_name = "Рейлган"
+description = "Фокусує енергію ядра у важкий лазер. Пробиває будь-які перешкоди, але значно знижує швидкострільність. "
+cost = 600
+prerequisite_id = "format_spread"
+connection_line = NodePath("../../Line2D18")
+is_weapon_format = true
+metadata/_edit_lock_ = true
+
+[node name="RailgunLabel" type="Label" parent="TreeContainer" unique_id=927576683]
+z_index = 2
+layout_mode = 0
+offset_left = 1592.0
+offset_top = 490.0
+offset_right = 1712.0
+offset_bottom = 513.0
+text = "Рейлган"
+label_settings = SubResource("LabelSettings_pd084")
+
+[node name="ChainLightning" type="PanelContainer" parent="TreeContainer" unique_id=1259812818]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_left = 1776.0
+offset_top = 523.0
+offset_right = 1840.0
+offset_bottom = 587.0
+
+[node name="ChainLightning" type="Button" parent="TreeContainer/ChainLightning" unique_id=1368917529 node_paths=PackedStringArray("connection_line") groups=["upgrade_nodes"]]
+layout_mode = 2
+theme_override_constants/h_separation = 5
+theme_override_fonts/font = ExtResource("1_qvtwy")
+theme_override_styles/normal = ExtResource("3_0gvwy")
+theme_override_styles/hover = ExtResource("4_1l4xg")
+icon = ExtResource("8_38t2a")
+expand_icon = true
+script = ExtResource("5_1l4xg")
+upgrade_id = "format_lightning"
+upgrade_name = "Ланцюгова блискавка"
+description = "Випускає електричні аномалії, що зависають у просторі і вражають лише небезпечні цілі. "
+cost = 600
+prerequisite_id = "format_spread"
+connection_line = NodePath("../../Line2D19")
+is_weapon_format = true
+metadata/_edit_lock_ = true
+
+[node name="ChainLightningLabel" type="Label" parent="TreeContainer" unique_id=1715863211]
+z_index = 2
+layout_mode = 0
+offset_left = 1731.0
+offset_top = 477.0
+offset_right = 1881.0
+offset_bottom = 512.0
+text = "Ланцюгова блискавка"
+label_settings = SubResource("LabelSettings_pd084")
+autowrap_mode = 2
+
+[node name="BalanceLabel" type="Label" parent="." unique_id=1441639876]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 14.0
+offset_right = 20.0
+offset_bottom = 37.0
+grow_horizontal = 2
+label_settings = SubResource("LabelSettings_skwsl")
+
+[node name="BackButton" type="Button" parent="." unique_id=1821063872]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -378.0
+offset_top = -66.0
+offset_right = 378.0
+offset_bottom = -35.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/h_separation = 5
+theme_override_fonts/font = ExtResource("1_qvtwy")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_skwsl")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jakhq")
+text = "Повернутися"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=248289728]
+environment = SubResource("Environment_qvtwy")
+
+[node name="Starfield" type="CPUParticles2D" parent="." unique_id=1469294640]
+position = Vector2(960, 540)
+amount = 300
+lifetime = 10.0
+preprocess = 10.0
+emission_shape = 3
+emission_rect_extents = Vector2(960, 540)
+direction = Vector2(-1, 0.2)
+gravity = Vector2(0, 0)
+initial_velocity_max = 15.0
+scale_amount_max = 3.0
+script = ExtResource("2_jakhq")
+
+[node name="Starfield2" type="CPUParticles2D" parent="." unique_id=788403743]
+position = Vector2(960, 540)
+amount = 150
+lifetime = 10.0
+preprocess = 10.0
+emission_shape = 3
+emission_rect_extents = Vector2(960, 540)
+direction = Vector2(-1, 0.2)
+gravity = Vector2(0, 0)
+initial_velocity_max = 30.0
+scale_amount_max = 4.0
+script = ExtResource("2_jakhq")
+
+[node name="Tooltip" parent="." unique_id=1950817788 instance=ExtResource("7_wl8nm")]
+visible = false
+z_index = 2
+layout_mode = 0
+offset_right = 500.0
+
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]

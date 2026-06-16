@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://bwsgv568ev65a"]
+
+[ext_resource type="Texture2D" uid="uid://gfx08b35i5pl" path="res://sprites/interceptor-ship.png" id="1_3cubj"]
+[ext_resource type="Script" uid="uid://ckpdjoh7d4tv5" path="res://enemies/tank.gd" id="1_dmeh0"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dmeh0"]
+radius = 60.083275
+
+[sub_resource type="Curve" id="Curve_8opsu"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="Tank" type="Area2D" unique_id=1478253832]
+script = ExtResource("1_dmeh0")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=462710593]
+rotation = 1.5707964
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_3cubj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1687986239]
+shape = SubResource("CircleShape2D_dmeh0")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1091800354]
+position = Vector2(-48, 0)
+emitting = false
+amount = 100
+lifetime = 2.0
+emission_shape = 3
+emission_rect_extents = Vector2(1, 5)
+direction = Vector2(-1, 0)
+spread = 40.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 20.0
+initial_velocity_max = 40.0
+scale_amount_max = 4.0
+scale_amount_curve = SubResource("Curve_8opsu")
+color = Color(0.78039217, 0, 0, 1)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

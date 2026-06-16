@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://ch46jljkdckd4"]
+
+[ext_resource type="Script" uid="uid://er7dtykho50i" path="res://enemies/meteor.gd" id="1_ohe0j"]
+[ext_resource type="Texture2D" uid="uid://bx2g23r5s5omf" path="res://sprites/meteor.png" id="2_xunib"]
+[ext_resource type="AudioStream" uid="uid://b4821lkutpksp" path="res://audio/hitHurtMeteor.wav" id="3_tp3bo"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cuc0a"]
+radius = 26.019224
+
+[sub_resource type="Curve" id="Curve_ohe0j"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="Meteor" type="Area2D" unique_id=656933096]
+script = ExtResource("1_ohe0j")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1852708621]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_xunib")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=115750386]
+shape = SubResource("CircleShape2D_cuc0a")
+
+[node name="ScanTimer" type="Timer" parent="." unique_id=1200900725]
+wait_time = 0.5
+one_shot = true
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1334224513]
+emitting = false
+amount = 80
+lifetime = 1.5
+emission_shape = 1
+emission_sphere_radius = 25.0
+gravity = Vector2(0, 0)
+scale_amount_max = 3.0
+scale_amount_curve = SubResource("Curve_ohe0j")
+
+[node name="HitSound" type="AudioStreamPlayer2D" parent="." unique_id=1032031110]
+stream = ExtResource("3_tp3bo")
+bus = &"SFX"
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="ScanTimer" to="." method="_on_scan_timer_timeout"]

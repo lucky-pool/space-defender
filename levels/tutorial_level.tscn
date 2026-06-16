@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://b7kpl030ujkou"]
+
+[ext_resource type="Script" uid="uid://dchlmcpxxln8u" path="res://levels/tutorial_level.gd" id="1_12eng"]
+[ext_resource type="Script" uid="uid://3m6cdcivgkaj" path="res://environment/starfield.gd" id="3_7dfxr"]
+[ext_resource type="PackedScene" uid="uid://bcu5ixfwd1ij5" path="res://environment/earth.tscn" id="4_m53ac"]
+[ext_resource type="PackedScene" uid="uid://cufkdyoycfh7o" path="res://player/player.tscn" id="5_w1mpc"]
+[ext_resource type="PackedScene" uid="uid://ci1m0p37lr8gg" path="res://ui/hud.tscn" id="6_xct8i"]
+[ext_resource type="Script" uid="uid://tt537ahwv2tl" path="res://levels/camera_2d.gd" id="7_3gl33"]
+[ext_resource type="FontFile" uid="uid://bde40nf7t05k7" path="res://fonts/PressStart2P-Regular.ttf" id="8_7dfxr"]
+
+[sub_resource type="Environment" id="Environment_036b0"]
+background_mode = 3
+glow_enabled = true
+glow_levels/5 = 0.1
+glow_levels/6 = 0.1
+glow_intensity = 1.0
+glow_strength = 1.2
+glow_bloom = 0.2
+glow_hdr_threshold = 0.5
+
+[node name="World" type="Node2D" unique_id=941880994]
+script = ExtResource("1_12eng")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1111794275]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+offset_right = 1960.0
+offset_bottom = 1120.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.10460464, 0.114853315, 0.24807447, 1)
+metadata/_edit_lock_ = true
+
+[node name="Starfield" type="CPUParticles2D" parent="." unique_id=1208270232]
+position = Vector2(960, 540)
+amount = 300
+lifetime = 10.0
+preprocess = 10.0
+emission_shape = 3
+emission_rect_extents = Vector2(960, 540)
+direction = Vector2(-1, 0.2)
+gravity = Vector2(0, 0)
+initial_velocity_max = 15.0
+scale_amount_max = 3.0
+script = ExtResource("3_7dfxr")
+
+[node name="Starfield2" type="CPUParticles2D" parent="." unique_id=1976321626]
+position = Vector2(960, 540)
+amount = 150
+lifetime = 10.0
+preprocess = 10.0
+emission_shape = 3
+emission_rect_extents = Vector2(960, 540)
+direction = Vector2(-1, 0.2)
+gravity = Vector2(0, 0)
+initial_velocity_max = 30.0
+scale_amount_max = 4.0
+script = ExtResource("3_7dfxr")
+
+[node name="Earth" parent="." unique_id=321199792 instance=ExtResource("4_m53ac")]
+
+[node name="Player" parent="." unique_id=2014260796 instance=ExtResource("5_w1mpc")]
+position = Vector2(-110, -80)
+
+[node name="HUD" parent="." unique_id=272439248 instance=ExtResource("6_xct8i")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=82682323]
+environment = SubResource("Environment_036b0")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1595979537]
+position = Vector2(960, 540)
+script = ExtResource("7_3gl33")
+
+[node name="TutorialUI" type="CanvasLayer" parent="." unique_id=2097920370]
+
+[node name="PanelContainer" type="PanelContainer" parent="TutorialUI" unique_id=671006565]
+custom_minimum_size = Vector2(1780, 50)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -890.0
+offset_top = -121.0
+offset_right = 890.0
+offset_bottom = -71.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="TutorialText" type="Label" parent="TutorialUI/PanelContainer" unique_id=1054958033]
+custom_minimum_size = Vector2(1780, 50)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_7dfxr")
+theme_override_font_sizes/font_size = 35
+autowrap_mode = 2
+metadata/_edit_lock_ = true

@@ -1,0 +1,480 @@
+[gd_scene format=3 uid="uid://ci1m0p37lr8gg"]
+
+[ext_resource type="Script" uid="uid://bfienwiy5hcvg" path="res://ui/hud.gd" id="1_37p78"]
+[ext_resource type="FontFile" uid="uid://bde40nf7t05k7" path="res://fonts/PressStart2P-Regular.ttf" id="2_64ctp"]
+[ext_resource type="Texture2D" uid="uid://csojk3at55oou" path="res://sprites/triangle-tip-spaceship-vector-by-Vexels.png" id="3_8sq4i"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_64ctp"]
+bg_color = Color(0, 0, 0, 0.7647059)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 0.78431374)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a2258"]
+bg_color = Color(0, 2.521365, 0.6600337, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="LabelSettings" id="LabelSettings_64ctp"]
+font = ExtResource("2_64ctp")
+font_size = 14
+
+[sub_resource type="LabelSettings" id="LabelSettings_a2258"]
+font = ExtResource("2_64ctp")
+font_size = 14
+shadow_size = 3
+shadow_color = Color(0, 1, 1, 0.29411766)
+shadow_offset = Vector2(3, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1xsix"]
+bg_color = Color(0, 0, 0, 0.7647059)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 0.78431374)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rftc2"]
+bg_color = Color(0, 0.5440602, 4.1833215, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="LabelSettings" id="LabelSettings_1xsix"]
+font = ExtResource("2_64ctp")
+font_size = 14
+shadow_size = 3
+shadow_color = Color(0, 1, 1, 0.29411766)
+shadow_offset = Vector2(3, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8sq4i"]
+font = ExtResource("2_64ctp")
+font_size = 14
+shadow_size = 3
+shadow_offset = Vector2(3, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_640wx"]
+font = ExtResource("2_64ctp")
+font_size = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_61f8s"]
+bg_color = Color(0.003921569, 0.003921569, 0.003921569, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 1, 1, 0.29411766)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g10ll"]
+bg_color = Color(0.28235295, 1, 0.9137255, 0.19607843)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.2784314, 1, 0.91764706, 0)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="LabelSettings" id="LabelSettings_37p78"]
+font = ExtResource("2_64ctp")
+font_size = 30
+shadow_size = 5
+shadow_color = Color(1, 0, 0, 1)
+shadow_offset = Vector2(3, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8sq4i"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 1, 1, 0.29411766)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_640wx"]
+bg_color = Color(0.28235295, 1, 0.9137255, 0.19607843)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.2784314, 1, 0.91764706, 0)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="LabelSettings" id="LabelSettings_546lt"]
+font = ExtResource("2_64ctp")
+font_size = 30
+shadow_size = 5
+shadow_color = Color(0.3764706, 0.827451, 0, 1)
+shadow_offset = Vector2(3, 3)
+
+[node name="HUD" type="CanvasLayer" unique_id=272439248]
+process_mode = 3
+script = ExtResource("1_37p78")
+
+[node name="EarthHPBar" type="ProgressBar" parent="." unique_id=2050345943]
+offset_left = 16.0
+offset_top = 84.0
+offset_right = 206.0
+offset_bottom = 102.0
+theme_override_styles/background = SubResource("StyleBoxFlat_64ctp")
+theme_override_styles/fill = SubResource("StyleBoxFlat_a2258")
+value = 100.0
+show_percentage = false
+
+[node name="LabelEarthHP" type="Label" parent="." unique_id=1467578735]
+offset_left = 16.0
+offset_top = 61.0
+offset_right = 212.0
+offset_bottom = 84.0
+text = "Здоров'я Землі"
+label_settings = SubResource("LabelSettings_64ctp")
+vertical_alignment = 1
+
+[node name="EarthShieldLabel" type="Label" parent="." unique_id=1549201395]
+offset_left = 16.0
+offset_top = 102.0
+offset_right = 143.0
+offset_bottom = 125.0
+text = "Щит Землі"
+label_settings = SubResource("LabelSettings_a2258")
+vertical_alignment = 1
+
+[node name="PlayerHPBar" type="ProgressBar" parent="." unique_id=2086762830]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -208.0
+offset_top = 44.0
+offset_right = -18.0
+offset_bottom = 62.0
+grow_horizontal = 0
+theme_override_styles/background = SubResource("StyleBoxFlat_1xsix")
+theme_override_styles/fill = SubResource("StyleBoxFlat_rftc2")
+value = 100.0
+show_percentage = false
+
+[node name="ShipShieldLabel" type="Label" parent="." unique_id=915192058]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -175.0
+offset_top = 100.0
+offset_right = -18.0
+offset_bottom = 123.0
+grow_horizontal = 0
+text = "Щит корабля"
+label_settings = SubResource("LabelSettings_1xsix")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="LivesLabel" type="Label" parent="." unique_id=1168965486]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -342.0
+offset_top = 70.0
+offset_right = -131.0
+offset_bottom = 100.0
+grow_horizontal = 0
+text = "Запасні життя:"
+label_settings = SubResource("LabelSettings_8sq4i")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=738746217]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 18.0
+offset_right = 20.0
+offset_bottom = 41.0
+grow_horizontal = 2
+label_settings = SubResource("LabelSettings_640wx")
+vertical_alignment = 1
+
+[node name="LivesContainer" type="HBoxContainer" parent="." unique_id=1234767900]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -131.0
+offset_top = 70.0
+offset_right = -18.0
+offset_bottom = 100.0
+grow_horizontal = 0
+theme_override_constants/separation = 10
+
+[node name="TextureRect" type="TextureRect" parent="LivesContainer" unique_id=2001137082]
+modulate = Color(2.454227, 2.454227, 2.454227, 1)
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("3_8sq4i")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextureRect2" type="TextureRect" parent="LivesContainer" unique_id=328139330]
+modulate = Color(2.454227, 2.454227, 2.454227, 1)
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("3_8sq4i")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextureRect3" type="TextureRect" parent="LivesContainer" unique_id=1511930092]
+modulate = Color(2.454227, 2.454227, 2.454227, 1)
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("3_8sq4i")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LabelPlayerHP" type="Label" parent="." unique_id=279936842]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -242.0
+offset_top = 19.0
+offset_right = -18.0
+offset_bottom = 42.0
+grow_horizontal = 0
+text = "Здоров'я корабля"
+label_settings = SubResource("LabelSettings_8sq4i")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="EventLogLabel" type="Label" parent="." unique_id=2039035054]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -54.0
+offset_top = -37.0
+offset_right = -14.0
+offset_bottom = -14.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("2_64ctp")
+horizontal_alignment = 2
+
+[node name="PauseButton" type="Button" parent="." unique_id=750224178]
+offset_left = 15.0
+offset_top = 15.0
+offset_right = 121.0
+offset_bottom = 46.0
+theme_override_constants/h_separation = 5
+theme_override_fonts/font = ExtResource("2_64ctp")
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxFlat_61f8s")
+theme_override_styles/hover = SubResource("StyleBoxFlat_g10ll")
+text = "Меню"
+
+[node name="PauseMenu" type="ColorRect" parent="." unique_id=1892320667]
+process_mode = 3
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5882353)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseMenu" unique_id=1561400404]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+
+[node name="ResumeButton" type="Button" parent="PauseMenu/VBoxContainer" unique_id=1528593611]
+layout_mode = 2
+theme_override_constants/h_separation = 5
+theme_override_fonts/font = ExtResource("2_64ctp")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_61f8s")
+theme_override_styles/hover = SubResource("StyleBoxFlat_g10ll")
+text = "Продовжити"
+
+[node name="MenuButton" type="Button" parent="PauseMenu/VBoxContainer" unique_id=1795872002]
+layout_mode = 2
+theme_override_constants/h_separation = 5
+theme_override_fonts/font = ExtResource("2_64ctp")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_61f8s")
+theme_override_styles/hover = SubResource("StyleBoxFlat_g10ll")
+text = "Вийти в меню"
+
+[node name="GameOverScreen" type="Panel" parent="." unique_id=773837698]
+process_mode = 3
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="GameOverScreen" unique_id=212356508]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5882353)
+
+[node name="Label" type="Label" parent="GameOverScreen" unique_id=813760046]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -62.0
+offset_top = -11.5
+offset_right = 62.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "ГРА ЗАКІНЧЕНА"
+label_settings = SubResource("LabelSettings_37p78")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameOverScreen" unique_id=1697144319]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -178.0
+offset_top = 74.0
+offset_right = 178.0
+offset_bottom = 166.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+
+[node name="PlayAgainButton" type="Button" parent="GameOverScreen/VBoxContainer" unique_id=1749898971]
+layout_mode = 2
+theme_override_constants/h_separation = 5
+theme_override_fonts/font = ExtResource("2_64ctp")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_8sq4i")
+theme_override_styles/hover = SubResource("StyleBoxFlat_640wx")
+text = "Грати знову"
+
+[node name="ReturnMenuButton" type="Button" parent="GameOverScreen/VBoxContainer" unique_id=1686611445]
+layout_mode = 2
+theme_override_constants/h_separation = 5
+theme_override_fonts/font = ExtResource("2_64ctp")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_8sq4i")
+theme_override_styles/hover = SubResource("StyleBoxFlat_640wx")
+text = "В Головне меню"
+
+[node name="VictoryScreen" type="Panel" parent="." unique_id=1480580916]
+process_mode = 3
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="VictoryScreen" unique_id=1248955311]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5882353)
+
+[node name="Label" type="Label" parent="VictoryScreen" unique_id=342477590]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -62.0
+offset_top = -11.5
+offset_right = 62.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "ПЕРЕМОГА! ЗЕМЛЯ ВРЯТОВАНА!"
+label_settings = SubResource("LabelSettings_546lt")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VictoryScreen" unique_id=48124889]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -178.0
+offset_top = 74.0
+offset_right = 178.0
+offset_bottom = 166.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+
+[node name="PlayAgainButton" type="Button" parent="VictoryScreen/VBoxContainer" unique_id=2121969944]
+layout_mode = 2
+theme_override_constants/h_separation = 5
+theme_override_fonts/font = ExtResource("2_64ctp")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_8sq4i")
+theme_override_styles/hover = SubResource("StyleBoxFlat_640wx")
+text = "Грати знову"
+
+[node name="ReturnMenuButton" type="Button" parent="VictoryScreen/VBoxContainer" unique_id=1609700869]
+layout_mode = 2
+theme_override_constants/h_separation = 5
+theme_override_fonts/font = ExtResource("2_64ctp")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_8sq4i")
+theme_override_styles/hover = SubResource("StyleBoxFlat_640wx")
+text = "В Головне меню"
+
+[connection signal="pressed" from="PauseButton" to="." method="_on_pause_button_pressed"]
+[connection signal="pressed" from="PauseMenu/VBoxContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="PauseMenu/VBoxContainer/MenuButton" to="." method="_on_menu_button_pressed"]
+[connection signal="pressed" from="GameOverScreen/VBoxContainer/PlayAgainButton" to="." method="_on_play_again_button_pressed"]
+[connection signal="pressed" from="GameOverScreen/VBoxContainer/ReturnMenuButton" to="." method="_on_return_menu_button_pressed"]
+[connection signal="pressed" from="VictoryScreen/VBoxContainer/PlayAgainButton" to="." method="_on_play_again_button_pressed"]
+[connection signal="pressed" from="VictoryScreen/VBoxContainer/ReturnMenuButton" to="." method="_on_return_menu_button_pressed"]

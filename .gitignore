@@ -1,0 +1,11 @@
+# Godot 4-specific ignores
+.godot/
+!res://.godot/uid_cache.bin
+*.translation
+
+# Export settings
+export_presets.cfg
+
+# Ignored export folders 
+/export/
+/builds/

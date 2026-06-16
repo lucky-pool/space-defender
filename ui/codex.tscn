@@ -1,0 +1,232 @@
+[gd_scene format=3 uid="uid://bagiauodehnm1"]
+
+[ext_resource type="Script" uid="uid://dnx3syif21680" path="res://ui/codex.gd" id="1_ifkwa"]
+[ext_resource type="Script" uid="uid://3m6cdcivgkaj" path="res://environment/starfield.gd" id="1_s3uf4"]
+[ext_resource type="FontFile" uid="uid://bde40nf7t05k7" path="res://fonts/PressStart2P-Regular.ttf" id="1_ucll1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ifkwa"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 1, 1, 0.29411766)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vf8ma"]
+bg_color = Color(0.28235295, 1, 0.9137255, 0.19607843)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8, 0.8, 0.8, 0)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_klsh4"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 1, 1, 0.29411766)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ip0s8"]
+bg_color = Color(0.28235295, 1, 0.9137255, 0.19607843)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8, 0.8, 0.8, 0)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_43sa8"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 1, 1, 0.29411766)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6wf5i"]
+bg_color = Color(0.28235295, 1, 0.9137255, 0.19607843)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8, 0.8, 0.8, 0)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="Environment" id="Environment_ucll1"]
+background_mode = 3
+glow_enabled = true
+glow_levels/5 = 0.1
+glow_levels/6 = 0.1
+glow_intensity = 1.0
+glow_strength = 1.2
+glow_bloom = 0.2
+glow_hdr_threshold = 0.5
+
+[node name="Codex" type="Control" unique_id=1818308859]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ifkwa")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1147415249]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.105882354, 0.11372549, 0.24705882, 1)
+metadata/_edit_lock_ = true
+
+[node name="TabButtons" type="HBoxContainer" parent="Background" unique_id=609108336]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -346.0
+offset_top = 40.0
+offset_right = 346.0
+offset_bottom = 80.0
+grow_horizontal = 2
+theme_override_constants/separation = 30
+
+[node name="BtnBoosters" type="Button" parent="Background/TabButtons" unique_id=892164159]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_ucll1")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_ifkwa")
+theme_override_styles/hover = SubResource("StyleBoxFlat_vf8ma")
+text = "Модулі та Бустери"
+
+[node name="BtnEnemies" type="Button" parent="Background/TabButtons" unique_id=1341863817]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_ucll1")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_klsh4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ip0s8")
+text = "Бестіарій"
+
+[node name="ContentArea" type="Control" parent="Background" unique_id=1371545201]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -250.0
+offset_right = 500.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BoostersGrid" type="GridContainer" parent="Background/ContentArea" unique_id=1628947909]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 45
+theme_override_constants/v_separation = 45
+columns = 5
+
+[node name="EnemiesGrid" type="GridContainer" parent="Background/ContentArea" unique_id=1454788521]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
+columns = 4
+
+[node name="BackButton" type="Button" parent="Background" unique_id=838089972]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -378.0
+offset_top = -66.0
+offset_right = 378.0
+offset_bottom = -35.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("1_ucll1")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_43sa8")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6wf5i")
+text = "Повернутися"
+
+[node name="Starfield" type="CPUParticles2D" parent="Background" unique_id=1698989625]
+position = Vector2(960, 540)
+amount = 300
+lifetime = 10.0
+preprocess = 10.0
+emission_shape = 3
+emission_rect_extents = Vector2(960, 540)
+direction = Vector2(-1, 0.2)
+gravity = Vector2(0, 0)
+initial_velocity_max = 15.0
+scale_amount_max = 3.0
+script = ExtResource("1_s3uf4")
+
+[node name="Starfield2" type="CPUParticles2D" parent="Background" unique_id=450733015]
+position = Vector2(960, 540)
+amount = 150
+lifetime = 10.0
+preprocess = 10.0
+emission_shape = 3
+emission_rect_extents = Vector2(960, 540)
+direction = Vector2(-1, 0.2)
+gravity = Vector2(0, 0)
+initial_velocity_max = 30.0
+scale_amount_max = 4.0
+script = ExtResource("1_s3uf4")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Background" unique_id=726274108]
+environment = SubResource("Environment_ucll1")
+
+[connection signal="pressed" from="Background/BackButton" to="." method="_on_back_button_pressed"]

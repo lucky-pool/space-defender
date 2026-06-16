@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://bcu5ixfwd1ij5"]
+
+[ext_resource type="Texture2D" uid="uid://cj16e2qohn26k" path="res://sprites/earth.png" id="1_om26h"]
+[ext_resource type="Script" uid="uid://620slww34ehg" path="res://environment/earth.gd" id="1_qbwya"]
+[ext_resource type="AudioStream" uid="uid://dm822dx3fe2jx" path="res://audio/hitHurt.wav" id="3_2bhor"]
+[ext_resource type="AudioStream" uid="uid://crqh0y61nd56d" path="res://audio/hitHurtShield.wav" id="4_waau4"]
+[ext_resource type="AudioStream" uid="uid://crv4wv4pg8xej" path="res://audio/successSound.wav" id="5_lvyaf"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qbwya"]
+radius = 50.0
+
+[node name="Earth" type="Area2D" unique_id=321199792]
+script = ExtResource("1_qbwya")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1861268094]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_om26h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2085551508]
+shape = SubResource("CircleShape2D_qbwya")
+
+[node name="HitSound" type="AudioStreamPlayer2D" parent="." unique_id=1663615591]
+stream = ExtResource("3_2bhor")
+bus = &"SFX"
+
+[node name="ShieldHitSound" type="AudioStreamPlayer2D" parent="." unique_id=527178988]
+stream = ExtResource("4_waau4")
+bus = &"SFX"
+
+[node name="SuccessSound" type="AudioStreamPlayer2D" parent="." unique_id=1547307198]
+stream = ExtResource("5_lvyaf")
+bus = &"SFX"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://0xemnea2cs7e"]
+
+[ext_resource type="Script" uid="uid://ba1p42834q4vm" path="res://effects/laser.gd" id="1_fn5yt"]
+[ext_resource type="AudioStream" uid="uid://d1th0a3v8yrrg" path="res://audio/energyPulse.wav" id="2_btyrk"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ybewo"]
+blend_mode = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ybewo"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6vqwg"]
+size = Vector2(16, 4)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ybewo"]
+
+[node name="Laser" type="Area2D" unique_id=1892953861 groups=["lasers"]]
+modulate = Color(1.8247963, 1.8247963, 1.8247963, 1)
+script = ExtResource("1_fn5yt")
+
+[node name="BasicVisual" type="ColorRect" parent="." unique_id=249147489]
+material = SubResource("CanvasItemMaterial_ybewo")
+offset_left = -8.0
+offset_top = -2.0
+offset_right = 8.0
+offset_bottom = 2.0
+color = Color(0.9137255, 1, 1, 1)
+
+[node name="SphereVisual" type="Panel" parent="." unique_id=4364896]
+visible = false
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ybewo")
+
+[node name="BasicCollision" type="CollisionShape2D" parent="." unique_id=318654136]
+shape = SubResource("RectangleShape2D_6vqwg")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1203473388]
+
+[node name="SphereCollision" type="CollisionShape2D" parent="." unique_id=1378712190]
+visible = false
+shape = SubResource("CircleShape2D_ybewo")
+disabled = true
+
+[node name="LightningPulsePlayer" type="AudioStreamPlayer2D" parent="." unique_id=1975839431]
+stream = ExtResource("2_btyrk")
+bus = &"SFX"
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

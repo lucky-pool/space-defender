@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://crsnrasjenmgj"]
+
+[ext_resource type="Script" uid="uid://bkys2hh8op4a4" path="res://effects/booster_card.gd" id="1_nc1kx"]
+[ext_resource type="AudioStream" uid="uid://c7il3dwgn66w6" path="res://audio/powerUp.wav" id="2_3j88a"]
+[ext_resource type="Shader" uid="uid://c2dvaii4x5odj" path="res://effects/booster_card.gdshader" id="2_e4l0i"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nc1kx"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ru7qm"]
+shader = ExtResource("2_e4l0i")
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/outline_width = 2.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g6rnp"]
+size = Vector2(30, 40)
+
+[node name="BoosterCard" type="Area2D" unique_id=657293975]
+script = ExtResource("1_nc1kx")
+
+[node name="Background" type="Panel" parent="." unique_id=2078063142]
+offset_left = -25.0
+offset_top = -30.0
+offset_right = 25.0
+offset_bottom = 30.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_nc1kx")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1995410964]
+material = SubResource("ShaderMaterial_ru7qm")
+scale = Vector2(0.06, 0.06)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1343551588]
+visible = false
+shape = SubResource("RectangleShape2D_g6rnp")
+
+[node name="PickupSound" type="AudioStreamPlayer2D" parent="." unique_id=542318236]
+stream = ExtResource("2_3j88a")
+bus = &"SFX"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

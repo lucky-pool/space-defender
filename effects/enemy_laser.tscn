@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://vn02hdccfia"]
+
+[ext_resource type="Script" uid="uid://dho6kxg4j1oyi" path="res://effects/enemy_laser.gd" id="1_rey46"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_rtyb4"]
+blend_mode = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ltmfa"]
+size = Vector2(16, 4)
+
+[node name="EnemyLaser" type="Area2D" unique_id=126604328 groups=["enemy_lasers"]]
+script = ExtResource("1_rey46")
+
+[node name="LaserVisual" type="ColorRect" parent="." unique_id=660161167]
+material = SubResource("CanvasItemMaterial_rtyb4")
+offset_left = -8.0
+offset_top = -2.0
+offset_right = 8.0
+offset_bottom = 2.0
+color = Color(0.9137255, 1, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=817509565]
+shape = SubResource("RectangleShape2D_ltmfa")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1676761068]
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
